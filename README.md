@@ -1,66 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CBT Radiata
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem ujian online (Computer Based Test) berbasis web dengan fitur anti-cheating dan antrean jawaban di sisi klien. Dibuat sebagai bagian dari Tugas Akhir:
 
-## About Laravel
+**Rancang Bangun Sistem Ujian Online (CBT) Berbasis Web Terintegrasi Fitur Anti-Cheating (Tab Locker, Audio Alarm, dan AutoKick) dan Client-Side Queueing**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Super Admin**
+- Kelola mapel, rombel, guru, dan siswa (termasuk import siswa dari Excel)
+- Kelola penugasan guru ke mapel
+- Pantau pelanggaran dan beri keputusan (Izinkan lanjut / Mulai ulang) dengan riwayat audit
+- Kelola token ujian
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Guru**
+- Buat ujian dan soal (pilihan ganda, soal kompleks), bank soal, import soal
+- Duplikasi ujian
+- Rekap nilai dan detail jawaban siswa
 
-## Learning Laravel
+**Siswa**
+- Masuk ujian dengan token
+- Mengerjakan soal dengan urutan acak
+- Jawaban tersimpan lewat antrean lokal (IndexedDB), dikirim ulang otomatis jika koneksi bermasalah
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Anti-cheating**
+- Tab Locker: meninggalkan halaman ujian terdeteksi
+- Audio Alarm
+- AutoKick: pelanggaran langsung menyelesaikan sesi siswa
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Teknologi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel 10, PHP 8.4
+- MySQL 8
+- Blade, Alpine.js, Tailwind CSS, Vite
+- Laravel Breeze (autentikasi)
+- maatwebsite/excel
 
-## Laravel Sponsors
+## Instalasi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone https://github.com/Muhammad-Alfikrah/cbt-ujian.git
+cd cbt-ujian
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+Buat database kosong bernama `db_cbt_ujian`, lalu atur koneksi database di file `.env`. Setelah itu:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+php artisan migrate
+npm run build
+php artisan serve
+```
 
-## Contributing
+Untuk pengembangan, jalankan `npm run dev` bersama `php artisan serve`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Catatan
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Aplikasi sudah diuji lapangan pada satu kelas (22 siswa). Hasil ini tidak menjamin performa pada jumlah pengguna yang jauh lebih besar.
+- Daftar batasan sistem ada di dokumen laporan Tugas Akhir.
+- File `.env`, backup database, dan data siswa tidak disertakan di repositori ini.
